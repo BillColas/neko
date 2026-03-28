@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Neko Storm Edition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            /* TU IMAGEN DE FONDO */
+            background: url('fondo.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .main-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .video-box {
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 15px;
+            border: 3px solid #ff99cc;
+            box-shadow: 0 0 25px rgba(0,0,0,0.8);
+        }
+
+        video {
+            width: 100%;
+            max-width: 500px; /* Video un poco más grande también */
+            display: block;
+            border-radius: 8px;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        #btn-control {
+            padding: 15px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background: #ff66aa;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        #btn-control:hover {
+            background: #ff3388;
+            transform: scale(1.1);
+        }
+
+        /* CONFIGURACIÓN DE LOS NEKOS (MÁS GRANDES) */
+        .neko {
+            position: absolute;
+            top: -100px;
+            z-index: 100;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            5% { opacity: 1; }
+            100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="video-box">
+            <video id="myVideo" loop playsinline>
+                <source src="fondo.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="controls">
+            <button id="btn-control">🐾 REPRODUCIR NEKO 🐾</button>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const btn = document.getElementById('btn-control');
+
+        btn.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+                btn.innerText = "⏸ PAUSAR";
+                btn.style.background = "#444";
+            } else {
+                video.pause();
+                btn.innerText = "▶ REPRODUCIR";
+                btn.style.background = "#ff66aa";
+            }
+        });
+
+        function createNeko() {
+            const img = document.createElement('img');
+            img.src = Math.random() > 0.5 ? '1.png' : '2.png';
+            img.className = 'neko';
+            
+            // POSICIÓN ALEATORIA
+            img.style.left = Math.random() * 95 + "vw"; 
+            
+            // TAMAÑO MÁS GRANDE (Entre 60px y 100px)
+            const size = Math.random() * 40 + 60; 
+            img.style.width = size + "px";
+            img.style.height = "auto";
+            
+            // VELOCIDAD (Caída un poco más rápida para la tormenta)
+            const duration = Math.random() * 2 + 3; // Entre 3 y 5 segundos
+            img.style.animationDuration = duration + "s";
+            
+            document.body.appendChild(img);
+
+            // Eliminar para no saturar la memoria
+            setTimeout(() => { img.remove(); }, duration * 1000);
+        }
+
+        // FRECUENCIA MUCHO MÁS RÁPIDA (Uno cada 200 milisegundos)
+        setInterval(createNeko, 200);
+    </script>
+</body>
+</html>
